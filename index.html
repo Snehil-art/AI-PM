@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snehil Shukla — AI Product Manager Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #faf8f5;
+    --accent: #e07a5f;
+    --accent-deep: #c1564a;
+    --slate: #4a4e69;
+    --mist: #f0ede8;
+    --sage: #81b29a;
+    --sage-light: #e8f3ed;
+    --gold: #d4a259;
+    --glass: rgba(250, 248, 245, 0.85);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; }
+
+  /* ── Nav ── */
+  nav { position: fixed; top: 0; width: 100%; padding: 1.2rem 3rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; backdrop-filter: blur(20px); background: var(--glass); border-bottom: 1px solid rgba(26,26,46,0.06); }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.2rem; align-items: center; }
+  .nav-links a { text-decoration: none; color: var(--slate); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.3s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s ease; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── Hero ── */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 3rem 4rem; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; top: -20%; right: -10%; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(224,122,95,0.08) 0%, transparent 70%); animation: pulse 8s ease-in-out infinite; }
+  .hero-bg-2 { position: absolute; bottom: -15%; left: -5%; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(129,178,154,0.07) 0%, transparent 70%); animation: pulse 10s ease-in-out infinite reverse; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.7; } }
+  .hero-content { max-width: 780px; position: relative; z-index: 2; }
+  .hero-label { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem; }
+  .hero-label::before { content: ''; width: 32px; height: 2px; background: var(--accent); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-desc { font-size: 1.15rem; color: var(--slate); max-width: 580px; margin-bottom: 2.5rem; font-weight: 300; line-height: 1.8; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 2rem; border-radius: 100px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; transition: all 0.3s ease; }
+  .btn-primary { background: var(--ink); color: var(--cream); }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(224,122,95,0.25); }
+  .btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+
+  /* ── Sections ── */
+  section { padding: 6rem 3rem; }
+  .section-header { margin-bottom: 4rem; }
+  .section-label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.25em; color: var(--accent); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--accent); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -0.02em; max-width: 600px; }
+  .section-subtitle { margin-top: 1rem; font-size: 1.05rem; color: var(--slate); max-width: 580px; line-height: 1.7; font-weight: 300; }
+
+  /* ── About ── */
+  #about { background: var(--mist); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; max-width: 1100px; }
+  .about-narrative { font-size: 1.05rem; color: var(--slate); line-height: 1.9; }
+  .about-narrative p { margin-bottom: 1.2rem; }
+  .about-highlight { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 4px 30px rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.04); }
+  .about-highlight h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem; }
+  .skill-tag-group { margin-bottom: 1.5rem; }
+  .skill-tag-group h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 0.7rem; font-weight: 600; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.8rem; font-weight: 500; background: var(--sage-light); color: #3d6b54; border: 1px solid rgba(129,178,154,0.2); }
+  .skill-tag.alt { background: #fff3ed; color: var(--accent-deep); border-color: rgba(224,122,95,0.15); }
+  .skill-tag.neutral { background: #f0effa; color: #5a56a0; border-color: rgba(90,86,160,0.12); }
+
+  /* ── Career Timeline ── */
+  .career-timeline { max-width: 800px; position: relative; padding-left: 2.5rem; }
+  .career-timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(0,0,0,0.08); }
+  .career-item { position: relative; padding-bottom: 2.5rem; }
+  .career-item:last-child { padding-bottom: 0; }
+  .career-dot { position: absolute; left: -2.65rem; top: 0.35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--accent); }
+  .career-dot.past { background: var(--slate); border-color: var(--slate); }
+  .career-item h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.15rem; }
+  .career-company { font-size: 0.9rem; color: var(--accent); font-weight: 600; margin-bottom: 0.4rem; }
+  .career-item p { font-size: 0.9rem; color: var(--slate); line-height: 1.75; }
+
+  /* ── Experience Cards ── */
+  .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1100px; }
+  .exp-card { background: white; border-radius: 20px; padding: 2.5rem; border: 1px solid rgba(0,0,0,0.05); transition: all 0.4s ease; }
+  .exp-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.06); }
+  .exp-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1.2rem; }
+  .exp-icon.coral { background: #fff3ed; }
+  .exp-icon.mint { background: var(--sage-light); }
+  .exp-icon.lavender { background: #f0effa; }
+  .exp-icon.gold { background: #fef6e8; }
+  .exp-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.6rem; line-height: 1.3; }
+  .exp-card p { color: var(--slate); font-size: 0.92rem; line-height: 1.75; margin-bottom: 1rem; }
+  .exp-relevance { font-size: 0.78rem; font-weight: 600; color: var(--sage); display: flex; align-items: center; gap: 0.4rem; }
+
+  /* ── Projects ── */
+  #projects { background: var(--mist); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; max-width: 1100px; }
+  .project-card { background: white; border-radius: 24px; overflow: hidden; border: 1px solid rgba(0,0,0,0.05); box-shadow: 0 4px 30px rgba(0,0,0,0.04); transition: all 0.4s ease; }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+  .project-banner { height: 180px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .project-banner-pattern { position: absolute; inset: 0; opacity: 0.08; background-image: repeating-linear-gradient(45deg, transparent, transparent 20px, white 20px, white 22px); }
+  .project-banner-text { color: white; text-align: center; z-index: 1; padding: 1.5rem; }
+  .project-banner-text .project-emoji { font-size: 2.2rem; margin-bottom: 0.4rem; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2)); }
+  .project-banner-text h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; line-height: 1.3; }
+  .banner-1 { background: linear-gradient(135deg, #1a1a6e 0%, #3d2c8e 40%, #e07a5f 100%); }
+  .banner-2 { background: linear-gradient(135deg, #0d7c3f 0%, #1a6b4a 40%, #d4a259 100%); }
+  .banner-3 { background: linear-gradient(135deg, #ff9900 0%, #c17a1a 40%, #1a1a2e 100%); }
+  .project-body { padding: 1.8rem; }
+  .project-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; text-transform: uppercase; letter-spacing: 0.12em; padding: 0.25rem 0.7rem; border-radius: 100px; background: #fff3ed; color: var(--accent-deep); font-weight: 600; margin-bottom: 0.8rem; }
+  .project-body > p { color: var(--slate); font-size: 0.88rem; line-height: 1.75; margin-bottom: 1.2rem; }
+  .project-skills-used { margin-bottom: 1.2rem; }
+  .project-skills-used h5 { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--slate); margin-bottom: 0.4rem; font-weight: 600; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .project-tag { font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 6px; background: var(--mist); color: var(--slate); font-weight: 500; }
+  .project-link-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.3rem; border-radius: 100px; font-size: 0.82rem; font-weight: 600; text-decoration: none; color: white; background: var(--ink); transition: all 0.3s; }
+  .project-link-btn:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(224,122,95,0.25); }
+
+  /* ── Learning (dark) ── */
+  #learning { background: var(--ink); color: var(--cream); }
+  #learning .section-label { color: var(--gold); }
+  #learning .section-label::before { background: var(--gold); }
+  #learning .section-title { color: var(--cream); }
+  #learning .section-subtitle { color: rgba(255,255,255,0.5); }
+  .timeline { max-width: 700px; position: relative; padding-left: 2.5rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,0.08); }
+  .timeline-item { position: relative; padding-bottom: 2.5rem; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot { position: absolute; left: -2.65rem; top: 0.3rem; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--gold); background: var(--ink); }
+  .timeline-dot.completed { background: var(--gold); }
+  .timeline-dot.active { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px rgba(224,122,95,0.2); }
+  .timeline-status { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.4rem; }
+  .timeline-status.done { color: var(--sage); }
+  .timeline-status.current { color: var(--accent); }
+  .timeline-status.next { color: rgba(255,255,255,0.3); }
+  .timeline-item h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--cream); margin-bottom: 0.3rem; }
+  .timeline-item .timeline-source { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 0.5rem; }
+  .timeline-item p { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+  /* ── Certs ── */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; }
+  .cert-card { background: white; border-radius: 16px; padding: 2rem; border: 1px solid rgba(0,0,0,0.05); transition: all 0.3s; display: flex; flex-direction: column; gap: 0.6rem; }
+  .cert-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+  .cert-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .cert-icon.blue { background: #e8f0fe; } .cert-icon.green { background: var(--sage-light); } .cert-icon.orange { background: #fff3ed; } .cert-icon.purple { background: #f0effa; }
+  .cert-card h4 { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+  .cert-card .cert-issuer { font-size: 0.82rem; color: var(--slate); }
+  .cert-card .cert-status { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
+  .cert-status.completed { color: var(--sage); } .cert-status.in-progress { color: var(--gold); }
+
+  /* ── Skills ── */
+  .skills-actual { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 1100px; }
+  .skill-card { background: white; border-radius: 16px; padding: 2rem; border: 1px solid rgba(0,0,0,0.05); transition: all 0.3s; }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+  .skill-card h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--accent); margin-bottom: 1rem; font-weight: 600; }
+  .skill-item { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  .skill-item:last-child { border-bottom: none; }
+  .skill-item .skill-name { font-size: 0.92rem; font-weight: 500; }
+  .skill-level { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.25rem 0.6rem; border-radius: 100px; }
+  .skill-level.learning { background: #fff8e1; color: #b8860b; } .skill-level.familiar { background: var(--sage-light); color: #3d6b54; } .skill-level.strong { background: #e8f0fe; color: #2b5797; }
+
+  /* ── Contact ── */
+  #contact { background: var(--mist); }
+  .contact-box { background: white; border-radius: 24px; padding: 3.5rem; max-width: 650px; box-shadow: 0 4px 30px rgba(0,0,0,0.04); border: 1px solid rgba(0,0,0,0.04); text-align: center; }
+  .contact-box h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1rem; }
+  .contact-box p { color: var(--slate); font-size: 1rem; margin-bottom: 2rem; line-height: 1.7; }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .contact-link { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.5rem; border-radius: 100px; font-size: 0.88rem; font-weight: 500; text-decoration: none; color: var(--ink); border: 1.5px solid rgba(0,0,0,0.1); transition: all 0.3s; }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  footer { text-align: center; padding: 2.5rem 3rem; font-size: 0.8rem; color: var(--slate); }
+
+  /* ── Animations ── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; } .nav-links { gap: 1rem; } .nav-links a { font-size: 0.72rem; }
+    section { padding: 4rem 1.5rem; } .hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid, .exp-grid, .projects-grid, .skills-actual, .certs-grid { grid-template-columns: 1fr; }
+    .about-grid { gap: 2rem; } .contact-box { padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Snehil Shukla<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#career">Career</a>
+    <a href="#projects">Projects</a>
+    <a href="#bridge">Why AI PM</a>
+    <a href="#learning">Learning</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-2"></div>
+  <div class="hero-content fade-up">
+    <div class="hero-label">Aspiring AI Product Manager</div>
+    <h1>Engineer Turned Localization Pro, Now Building Toward <em>AI Product</em></h1>
+    <p class="hero-desc">I'm Snehil Shukla — an INSEAD-certified product manager with 4+ years in the localization industry. I've worked across translation, LQA, vendor management, and content strategy. Now I'm actively building AI and ML skills to transition into AI product management.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work ↓</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-header fade-up">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">An Honest Introduction</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-narrative fade-up">
+      <p>I started my journey as an Industrial &amp; Production Engineer, earning a GATE (PI) AIR of 86 in 2019. When the automobile industry slowed down in India, I followed my first love — language — and entered the localization industry.</p>
+      <p>Over the past 4+ years, I've worked at companies like Welocalize, Dashtoon, Phyllo, and OpenText. I've handled translation, linguistic quality assurance (LQA), AV translation, transcreation, vendor management, and content marketing. I understand the localization business from multiple angles — linguistic, operational, and quality management.</p>
+      <p>In 2023, I took a deliberate step toward product management by completing INSEAD's Product Management Certification and a PM certificate from Global Product Jam. Now I'm adding AI and ML skills to that foundation. I don't have AI product experience yet — this portfolio shows where I genuinely am today.</p>
+    </div>
+    <div class="about-highlight fade-up">
+      <h3>What I Bring Today</h3>
+      <div class="skill-tag-group">
+        <h4>Localization Expertise</h4>
+        <div class="skill-tags">
+          <span class="skill-tag alt">Translation &amp; LQA</span>
+          <span class="skill-tag alt">AV Translation</span>
+          <span class="skill-tag alt">Transcreation</span>
+          <span class="skill-tag alt">Vendor Management</span>
+          <span class="skill-tag alt">Quality Management</span>
+        </div>
+      </div>
+      <div class="skill-tag-group">
+        <h4>Product Management</h4>
+        <div class="skill-tags">
+          <span class="skill-tag neutral">INSEAD Certified PM</span>
+          <span class="skill-tag neutral">Stakeholder Communication</span>
+          <span class="skill-tag neutral">Cross-Functional Collaboration</span>
+        </div>
+      </div>
+      <div class="skill-tag-group">
+        <h4>Currently Learning</h4>
+        <div class="skill-tags">
+          <span class="skill-tag">Python Basics</span>
+          <span class="skill-tag">AI/ML Concepts</span>
+          <span class="skill-tag">Prompt Engineering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Career -->
+<section id="career">
+  <div class="section-header fade-up">
+    <div class="section-label">Career Path</div>
+    <h2 class="section-title">Where I've Been</h2>
+    <p class="section-subtitle">From engineering to language to product thinking — each step brought me closer to where I want to be.</p>
+  </div>
+  <div class="career-timeline fade-up">
+    <div class="career-item">
+      <div class="career-dot"></div>
+      <h3>Localization Engineer</h3>
+      <div class="career-company">OpenText · Bengaluru (Current)</div>
+      <p>Working on localization engineering at enterprise scale — managing multilingual content systems, localization tools, and processes for a global software company.</p>
+    </div>
+    <div class="career-item">
+      <div class="career-dot past"></div>
+      <h3>Localization Consultant</h3>
+      <div class="career-company">Dashtoon</div>
+      <p>Delivered end-to-end localization services for globally recognized clients — translation, LQA, AV translation, transcreation, editing, and QA across multiple content types and languages.</p>
+    </div>
+    <div class="career-item">
+      <div class="career-dot past"></div>
+      <h3>Content Marketing Writer</h3>
+      <div class="career-company">Phyllo</div>
+      <p>Created content strategy and marketing copy, building skills in communicating product value to users — a foundation for product thinking and user-centric writing.</p>
+    </div>
+    <div class="career-item">
+      <div class="career-dot past"></div>
+      <h3>Quality Coordinator</h3>
+      <div class="career-company">Welocalize · ~2019</div>
+      <p>Where my localization career began. Optimized systems and processes, building a multidimensional understanding of the localization business — linguistic quality, vendor management, and quality operations.</p>
+    </div>
+    <div class="career-item">
+      <div class="career-dot past"></div>
+      <h3>B.Tech — Industrial &amp; Production Engineering</h3>
+      <div class="career-company">I.E.R.T., Allahabad · GATE (PI) AIR 86, 2019</div>
+      <p>Engineering foundation that built analytical thinking, systems design, and process optimization skills — all of which transfer directly to product management.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="section-header fade-up">
+    <div class="section-label">PM Projects</div>
+    <h2 class="section-title">Real Work I've Done</h2>
+    <p class="section-subtitle">Product management projects from my PM certification journey — real analysis, real research, real recommendations.</p>
+  </div>
+  <div class="projects-grid">
+
+    <!-- Project 1: Disney+Hotstar -->
+    <div class="project-card fade-up">
+      <div class="project-banner banner-1">
+        <div class="project-banner-pattern"></div>
+        <div class="project-banner-text">
+          <div class="project-emoji">🎬</div>
+          <h3>Disney+Hotstar Pricing Strategy Analysis</h3>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-badge">Pricing &amp; Monetization</span>
+        <p>A 13-slide deep dive into Disney+Hotstar's pricing strategy and revenue model. Analyzed their evolution from freemium to a hybrid subscription model, benchmarked competitive pricing against Amazon Prime, and conducted user surveys to identify pain points. Recommended a couples mobile plan, premium re-pricing above competitors, UI overhaul to reflect Disney's brand, better promotion of the ad-free tier, and a content strategy centered on nostalgia.</p>
+        <div class="project-skills-used">
+          <h5>Skills demonstrated</h5>
+          <div class="project-tags">
+            <span class="project-tag">Pricing Strategy</span>
+            <span class="project-tag">Competitive Analysis</span>
+            <span class="project-tag">User Surveys</span>
+            <span class="project-tag">Revenue Models</span>
+            <span class="project-tag">Content Strategy</span>
+          </div>
+        </div>
+        <a href="https://docs.google.com/presentation/d/1004cMhFf6IfBDnFJ_LmJj7uQ2Iqa_s4l/edit?usp=sharing&ouid=101639524059276032324&rtpof=true&sd=true" target="_blank" class="project-link-btn">View Presentation →</a>
+      </div>
+    </div>
+
+    <!-- Project 2: HealthifyMe -->
+    <div class="project-card fade-up">
+      <div class="project-banner banner-2">
+        <div class="project-banner-pattern"></div>
+        <div class="project-banner-text">
+          <div class="project-emoji">🏋️</div>
+          <h3>HealthifyMe Target Market &amp; Value Proposition</h3>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-badge">Market Analysis &amp; User Research</span>
+        <p>An 8-slide market analysis for HealthifyMe. Built a bottom-up TAM/SAM/SOM guesstimate starting from India's population, filtering by age, internet penetration, and health data (obesity and underweight rates). Created three detailed user personas (a health-conscious student, a sedentary young professional, and a middle-aged fitness enthusiast) with demographics, behaviors, goals, and frustrations. Developed a value proposition framework with must-haves, performance attributes, and delighters.</p>
+        <div class="project-skills-used">
+          <h5>Skills demonstrated</h5>
+          <div class="project-tags">
+            <span class="project-tag">TAM/SAM/SOM</span>
+            <span class="project-tag">User Personas</span>
+            <span class="project-tag">Market Sizing</span>
+            <span class="project-tag">Value Proposition</span>
+            <span class="project-tag">Kano Model</span>
+          </div>
+        </div>
+        <a href="https://docs.google.com/presentation/d/1lGrbhXEbUVtkFT7Sn0N-x0BSOdZrOJLK/edit?usp=sharing&ouid=101639524059276032324&rtpof=true&sd=true" target="_blank" class="project-link-btn">View Presentation →</a>
+      </div>
+    </div>
+
+    <!-- Project 3: Amazon Product Strategy -->
+    <div class="project-card fade-up">
+      <div class="project-banner banner-3">
+        <div class="project-banner-pattern"></div>
+        <div class="project-banner-text">
+          <div class="project-emoji">📦</div>
+          <h3>Amazon Product Strategy</h3>
+        </div>
+      </div>
+      <div class="project-body">
+        <span class="project-badge">Product Strategy</span>
+        <p>A product strategy analysis of Amazon, examining how the company approaches product decisions, market positioning, and strategic growth. Created as part of my product management certification coursework in 2023.</p>
+        <div class="project-skills-used">
+          <h5>Skills demonstrated</h5>
+          <div class="project-tags">
+            <span class="project-tag">Product Strategy</span>
+            <span class="project-tag">Market Analysis</span>
+            <span class="project-tag">Strategic Thinking</span>
+            <span class="project-tag">Business Models</span>
+          </div>
+        </div>
+        <a href="https://drive.google.com/file/d/1lNuwID6-p3xznOGasqWDdw1ux8XxRX2n/view?usp=sharing" target="_blank" class="project-link-btn">View PDF →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Bridge: Why AI PM -->
+<section id="bridge">
+  <div class="section-header fade-up">
+    <div class="section-label">Why AI Product Management</div>
+    <h2 class="section-title">How My Experience Connects to AI PM</h2>
+    <p class="section-subtitle">I don't have AI product experience yet — but my background has built skills that are directly relevant.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card fade-up">
+      <div class="exp-icon coral">🌍</div>
+      <h3>Multilingual &amp; Multicultural Perspective</h3>
+      <p>Years of working across languages and cultures means I understand how diverse users experience products differently — essential for building AI that's fair, inclusive, and globally relevant.</p>
+      <div class="exp-relevance">→ Relevant to: NLP products, AI fairness, global product strategy</div>
+    </div>
+    <div class="exp-card fade-up">
+      <div class="exp-icon mint">⚙️</div>
+      <h3>Process &amp; Quality Systems Thinking</h3>
+      <p>From engineering degree to quality coordination at Welocalize, I've designed processes and managed quality systems — the same structured thinking needed for ML pipelines, data quality, and AI product ops.</p>
+      <div class="exp-relevance">→ Relevant to: MLOps awareness, data quality, QA for AI</div>
+    </div>
+    <div class="exp-card fade-up">
+      <div class="exp-icon lavender">🤝</div>
+      <h3>Vendor &amp; Stakeholder Management</h3>
+      <p>I've coordinated between linguists, engineers, clients, and operations teams across organizations. AI PMs need the same skill — aligning data scientists, ML engineers, and business stakeholders.</p>
+      <div class="exp-relevance">→ Relevant to: Cross-functional AI team leadership</div>
+    </div>
+    <div class="exp-card fade-up">
+      <div class="exp-icon gold">📋</div>
+      <h3>Product Management Foundation</h3>
+      <p>I've invested in PM fundamentals through INSEAD and Global Product Jam, and applied them in real projects — pricing analysis, market sizing, user personas, and product strategy. Now I'm layering AI/ML on top.</p>
+      <div class="exp-relevance">→ Relevant to: PRD writing, product strategy, user research</div>
+    </div>
+  </div>
+</section>
+
+<!-- Learning Journey -->
+<section id="learning">
+  <div class="section-header fade-up">
+    <div class="section-label">Learning Journey</div>
+    <h2 class="section-title">Where I Am Right Now</h2>
+    <p class="section-subtitle">A transparent look at my AI learning path — what I've done, what I'm doing, and what's next.</p>
+  </div>
+  <div class="timeline fade-up">
+    <div class="timeline-item">
+      <div class="timeline-dot completed"></div>
+      <div class="timeline-status done">✓ Started</div>
+      <h3>Python Fundamentals</h3>
+      <p>Learning Python basics — variables, functions, data structures, and scripts. Building a foundation for understanding how AI systems work.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot completed"></div>
+      <div class="timeline-status done">✓ Started</div>
+      <h3>Prompt Engineering &amp; AI Tools</h3>
+      <div class="timeline-source">Hands-on practice with ChatGPT, Claude, and other AI tools</div>
+      <p>Developing practical skills in crafting effective prompts, understanding model capabilities, and using AI tools productively.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot active"></div>
+      <div class="timeline-status current">◉ In Progress</div>
+      <h3>AI / Machine Learning Coursework</h3>
+      <p>Building conceptual understanding of ML models, the AI product lifecycle, data requirements, and evaluation metrics.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-status next">○ Up Next</div>
+      <h3>AI Product Management Certification</h3>
+      <p>A structured program to develop AI PM-specific skills: PRDs for ML products, AI success metrics, and managing AI development tradeoffs.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-status next">○ Up Next</div>
+      <h3>First AI Product Case Study</h3>
+      <p>A real-world AI product problem — ideally at the intersection of AI and localization — with product analysis, user research, and a proposed solution.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section id="certs">
+  <div class="section-header fade-up">
+    <div class="section-label">Credentials</div>
+    <h2 class="section-title">Certifications &amp; Education</h2>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card fade-up">
+      <div class="cert-icon blue">🎓</div>
+      <h4>Product Management Certification</h4>
+      <span class="cert-issuer">INSEAD</span>
+      <span class="cert-status completed">✓ Completed</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon green">📋</div>
+      <h4>Certificate Program in Product Management</h4>
+      <span class="cert-issuer">Global Product Jam</span>
+      <span class="cert-status completed">✓ Completed</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon orange">🛠</div>
+      <h4>B.Tech — Industrial &amp; Production Engineering</h4>
+      <span class="cert-issuer">I.E.R.T., Allahabad · GATE (PI) AIR 86</span>
+      <span class="cert-status completed">✓ Completed</span>
+    </div>
+    <div class="cert-card fade-up">
+      <div class="cert-icon purple">🤖</div>
+      <h4>AI Product Management Certification</h4>
+      <span class="cert-issuer">Target: IBM / Duke / Product School</span>
+      <span class="cert-status in-progress">▸ Planned</span>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-header fade-up">
+    <div class="section-label">Skills Inventory</div>
+    <h2 class="section-title">An Honest Skills Assessment</h2>
+    <p class="section-subtitle">Where I'm strong, where I'm growing, and where I'm headed.</p>
+  </div>
+  <div class="skills-actual">
+    <div class="skill-card fade-up">
+      <h4>Strong — From Career</h4>
+      <div class="skill-item"><span class="skill-name">Localization (L10n / i18n)</span><span class="skill-level strong">Strong</span></div>
+      <div class="skill-item"><span class="skill-name">Linguistic Quality Assurance</span><span class="skill-level strong">Strong</span></div>
+      <div class="skill-item"><span class="skill-name">Vendor &amp; Stakeholder Mgmt</span><span class="skill-level strong">Strong</span></div>
+      <div class="skill-item"><span class="skill-name">Content Strategy &amp; Writing</span><span class="skill-level strong">Strong</span></div>
+      <div class="skill-item"><span class="skill-name">Process Design &amp; QA</span><span class="skill-level strong">Strong</span></div>
+    </div>
+    <div class="skill-card fade-up">
+      <h4>Developing — Actively Building</h4>
+      <div class="skill-item"><span class="skill-name">Product Management (INSEAD)</span><span class="skill-level familiar">Familiar</span></div>
+      <div class="skill-item"><span class="skill-name">Prompt Engineering</span><span class="skill-level familiar">Familiar</span></div>
+      <div class="skill-item"><span class="skill-name">AI/ML Concepts</span><span class="skill-level learning">Learning</span></div>
+      <div class="skill-item"><span class="skill-name">Python Programming</span><span class="skill-level learning">Learning</span></div>
+    </div>
+    <div class="skill-card fade-up">
+      <h4>Target — Where I'm Headed</h4>
+      <div class="skill-item"><span class="skill-name">AI Product Strategy</span><span class="skill-level learning">Learning</span></div>
+      <div class="skill-item"><span class="skill-name">PRDs for ML Products</span><span class="skill-level learning">Learning</span></div>
+      <div class="skill-item"><span class="skill-name">AI Ethics &amp; Responsible AI</span><span class="skill-level learning">Learning</span></div>
+      <div class="skill-item"><span class="skill-name">NLP &amp; LLM Product Thinking</span><span class="skill-level learning">Learning</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-box fade-up">
+    <h3>Let's Connect</h3>
+    <p>I'm actively learning and looking for opportunities to break into AI product management — whether that's mentorship, a junior role, a collaboration, or just a conversation. Based in Bengaluru, India.</p>
+    <div class="contact-links">
+      <a href="mailto:your@email.com" class="contact-link">✉ Email</a>
+      <a href="https://linkedin.com/in/issnehil" class="contact-link">in LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer><p>© 2026 Snehil Shukla · This portfolio grows as I do.</p></footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => { entry.target.classList.add('visible'); }, index * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  });
+</script>
+
+</body>
+</html>
